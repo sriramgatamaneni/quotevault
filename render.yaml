@@ -2,7 +2,7 @@ services:
   - type: web
     name: quotevault
     runtime: node
-    plan: starter
+    plan: free
     buildCommand: npm install && npm run build
     startCommand: npm start
     healthCheckPath: /api/health
@@ -10,8 +10,4 @@ services:
       - key: NODE_ENV
         value: production
       - key: DB_PATH
-        value: /var/data/quotevault.db
-    disk:
-      name: quotevault-sqlite-data
-      mountPath: /var/data
-      sizeGB: 1
+        value: ./data/quotevault.db
