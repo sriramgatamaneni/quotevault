@@ -1,0 +1,17 @@
+{
+  "name": "quotevault",
+  "version": "1.0.0",
+  "private": true,
+  "description": "B2B Vendor Quote & Deal Comparison SaaS powered by remote MCP with zero in-app AI",
+  "scripts": {
+    "dev": "concurrently -n SERVER,CLIENT -c indigo,emerald \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "build": "npm --prefix client install --include=dev && npm --prefix client run build && npm --prefix server install --include=dev && npm --prefix server run build",
+    "start": "cross-env NODE_ENV=production node server/dist/index.js"
+  },
+  "dependencies": {
+    "cross-env": "^7.0.3"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
